@@ -1,0 +1,208 @@
+/* ============================================================
+   CORE FRAMEWORK — base.css
+   CSS variables, reset, utilities, dark mode
+   Shared across ALL templates. Edit once, upgrade everything.
+   ============================================================ */
+
+/* --- CSS RESET --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+  transition: background 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--color-primary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--color-primary-dark); }
+ul { list-style: none; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  color: var(--color-heading);
+  font-weight: 700;
+}
+
+/* --- DESIGN TOKENS (CSS Variables) --- */
+:root {
+  /* Brand Colors — change these to rebrand the entire site */
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #dbeafe;
+  --color-accent: #f59e0b;
+  --color-accent-dark: #d97706;
+
+  /* Neutral Palette */
+  --color-bg: #ffffff;
+  --color-bg-alt: #f8fafc;
+  --color-bg-card: #ffffff;
+  --color-text: #334155;
+  --color-text-light: #64748b;
+  --color-heading: #0f172a;
+  --color-border: #e2e8f0;
+
+  /* Dark Mode Overrides */
+  --color-dark-bg: #0f172a;
+  --color-dark-bg-alt: #1e293b;
+  --color-dark-bg-card: #1e293b;
+  --color-dark-text: #cbd5e1;
+  --color-dark-text-light: #94a3b8;
+  --color-dark-heading: #f1f5f9;
+  --color-dark-border: #334155;
+
+  /* Typography */
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-size-base: 1.0625rem;
+  --font-size-sm: 0.875rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* Layout */
+  --max-width: 1200px;
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+  --border-radius-full: 9999px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* --- DARK MODE --- */
+body.dark {
+  --color-bg: var(--color-dark-bg);
+  --color-bg-alt: var(--color-dark-bg-alt);
+  --color-bg-card: var(--color-dark-bg-card);
+  --color-text: var(--color-dark-text);
+  --color-text-light: var(--color-dark-text-light);
+  --color-heading: var(--color-dark-heading);
+  --color-border: var(--color-dark-border);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* --- UTILITY CLASSES --- */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-xl); }
+.section { padding: var(--space-4xl) 0; }
+.section-sm { padding: var(--space-3xl) 0; }
+.section-alt { background: var(--color-bg-alt); }
+
+.text-center { text-align: center; }
+.text-primary { color: var(--color-primary); }
+.text-light { color: var(--color-text-light); }
+.text-sm { font-size: var(--font-size-sm); }
+.text-lg { font-size: var(--font-size-lg); }
+
+.section-header {
+  max-width: 700px;
+  margin: 0 auto var(--space-3xl);
+  text-align: center;
+}
+.section-header h2 {
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--space-md);
+}
+.section-header p {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-light);
+}
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.8rem 1.8rem;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  font-family: var(--font-body);
+  border-radius: var(--border-radius-full);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--color-primary-dark); color: #fff; }
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.btn-outline:hover { background: var(--color-primary); color: #fff; }
+.btn-accent {
+  background: var(--color-accent);
+  color: #0f172a;
+}
+.btn-accent:hover { background: var(--color-accent-dark); }
+
+/* --- CARDS --- */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+/* --- GRID HELPERS --- */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-xl); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); }
+
+/* --- BADGE --- */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  border-radius: var(--border-radius-full);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .container { padding: 0 var(--space-md); }
+  .section { padding: var(--space-3xl) 0; }
+  .section-sm { padding: var(--space-2xl) 0; }
+  .section-header h2 { font-size: var(--font-size-3xl); }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  :root {
+    --font-size-4xl: 1.75rem;
+    --font-size-5xl: 2.25rem;
+  }
+}
